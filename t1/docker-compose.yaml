@@ -1,0 +1,20 @@
+volumes:
+  db-data:
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: appdb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  web:
+    image: adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+

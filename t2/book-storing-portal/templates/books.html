@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Books</title>
+  <link href="{{ url_for('static', filename='books-stylesheet.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="topnav">
+    <a href="{{ url_for('get_form') }}">Form</a>
+    <a href="{{ url_for('get_books') }}">Books</a>
+  </div>
+  <div class="container">
+    <table id="table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>ISBN</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      fetchBooks();
+    });
+
+    function fetchBooks() {
+      fetch('/api/books')
+        .then(response => response.json())
+        .then(data => {
+          populateTable(data);
+        })
+        .catch(error => {
+          console.error('Error:', error);
+        });
+    }
+
+    function populateTable(books) {
+      const tbody = document.querySelector('#table tbody');
+      tbody.innerHTML = '';
+      books.forEach(book => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${book.title}</td>
+          <td>${book.author}</td>
+          <td>${book.isbn}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>

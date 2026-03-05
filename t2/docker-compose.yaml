@@ -1,0 +1,14 @@
+services:
+  portal:
+    build: ./book-storing-portal
+    ports:
+      - "5001:5001"
+    environment:
+      BOOK_SERVICE_HOST: api
+    depends_on:
+      - api
+  api:
+    build: ./book-storing-api
+    expose: 
+      - "3000"
+
